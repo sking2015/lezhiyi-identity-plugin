@@ -26,23 +26,54 @@ npx cap sync
 
 <docgen-index>
 
-* [`getDeviceToken()`](#getdevicetoken)
+* [`hasToken()`](#hastoken)
+* [`getExistingToken()`](#getexistingtoken)
+* [`createNewTokenWithSalt(...)`](#createnewtokenwithsalt)
 
 </docgen-index>
 
 <docgen-api>
 <!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
 
-### getDeviceToken()
+### hasToken()
 
 ```typescript
-getDeviceToken() => Promise<{ value: string; }>
+hasToken() => Promise<{ value: boolean; }>
 ```
 
-获取设备唯一的 Token 凭据
-返回一个 Promise，包含 value 字符串
+检查本地是否已经存在 Token 文件
 
-**Returns:** <code>Promise&lt;{ value: string; }&gt;</code>
+**Returns:** <code>Promise&lt;{ value: boolean; }&gt;</code>
+
+--------------------
+
+
+### getExistingToken()
+
+```typescript
+getExistingToken() => Promise<{ token: string; }>
+```
+
+获取本地存储的现有 Token（不触发生成逻辑）
+
+**Returns:** <code>Promise&lt;{ token: string; }&gt;</code>
+
+--------------------
+
+
+### createNewTokenWithSalt(...)
+
+```typescript
+createNewTokenWithSalt(options: { salt: string; }) => Promise<{ token: string; sign: string; }>
+```
+
+配合服务器盐值生成新 Token，并返回签名
+
+| Param         | Type                           | Description        |
+| ------------- | ------------------------------ | ------------------ |
+| **`options`** | <code>{ salt: string; }</code> | 包含从服务器获取的 salt 字符串 |
+
+**Returns:** <code>Promise&lt;{ token: string; sign: string; }&gt;</code>
 
 --------------------
 
