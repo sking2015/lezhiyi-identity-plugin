@@ -24,9 +24,26 @@ npx cap sync
 
 ## API
 
-<docgen-index></docgen-index>
+<docgen-index>
+
+* [`getDeviceToken()`](#getdevicetoken)
+
+</docgen-index>
 
 <docgen-api>
-<!-- run docgen to generate docs from the source -->
-<!-- More info: https://github.com/ionic-team/capacitor-docgen -->
+<!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
+
+### getDeviceToken()
+
+```typescript
+getDeviceToken() => Promise<{ value: string; }>
+```
+
+获取设备唯一的 Token 凭据
+返回一个 Promise，包含 value 字符串
+
+**Returns:** <code>Promise&lt;{ value: string; }&gt;</code>
+
+--------------------
+
 </docgen-api>

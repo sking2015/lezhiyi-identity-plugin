@@ -1,10 +1,10 @@
 import { registerPlugin } from '@capacitor/core';
 
-import type { DeviceIdentityPluginPlugin } from './definitions';
+import type { DeviceIdentityPlugin } from './definitions';
 
-const DeviceIdentityPlugin = registerPlugin<DeviceIdentityPluginPlugin>('DeviceIdentityPlugin', {
-  web: () => import('./web').then((m) => new m.DeviceIdentityPluginWeb()),
+const DeviceIdentity = registerPlugin<DeviceIdentityPlugin>('DeviceIdentity', {
+  web: () => import('./web').then((m) => new m.DeviceIdentityWeb()),
 });
 
 export * from './definitions';
-export { DeviceIdentityPlugin };
+export { DeviceIdentity };
