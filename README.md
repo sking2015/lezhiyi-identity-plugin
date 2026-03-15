@@ -29,6 +29,7 @@ npx cap sync
 * [`hasToken()`](#hastoken)
 * [`getExistingToken()`](#getexistingtoken)
 * [`createNewTokenWithSalt(...)`](#createnewtokenwithsalt)
+* [`saveToken()`](#savetoken)
 
 </docgen-index>
 
@@ -64,7 +65,7 @@ getExistingToken() => Promise<{ token: string; }>
 ### createNewTokenWithSalt(...)
 
 ```typescript
-createNewTokenWithSalt(options: { salt: string; }) => Promise<{ token: string; sign: string; }>
+createNewTokenWithSalt(options: { salt: string; }) => Promise<{ token: string; sign: string; timestamp: string; }>
 ```
 
 配合服务器盐值生成新 Token，并返回签名
@@ -73,7 +74,18 @@ createNewTokenWithSalt(options: { salt: string; }) => Promise<{ token: string; s
 | ------------- | ------------------------------ | ------------------ |
 | **`options`** | <code>{ salt: string; }</code> | 包含从服务器获取的 salt 字符串 |
 
-**Returns:** <code>Promise&lt;{ token: string; sign: string; }&gt;</code>
+**Returns:** <code>Promise&lt;{ token: string; sign: string; timestamp: string; }&gt;</code>
+
+--------------------
+
+
+### saveToken()
+
+```typescript
+saveToken() => Promise<{ status: string; }>
+```
+
+**Returns:** <code>Promise&lt;{ status: string; }&gt;</code>
 
 --------------------
 

@@ -13,5 +13,8 @@ export interface DeviceIdentityPlugin {
    * 配合服务器盐值生成新 Token，并返回签名
    * @param options 包含从服务器获取的 salt 字符串
    */
-  createNewTokenWithSalt(options: { salt: string }): Promise<{ token: string, sign: string }>;
+  createNewTokenWithSalt(options: { salt: string }): Promise<{ token: string, sign: string, timestamp: string }>;
+
+
+  saveToken(): Promise<{ status: string }>
 }
